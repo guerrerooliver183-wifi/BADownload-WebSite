@@ -86,26 +86,31 @@ jobs:
             exit 1
           fi
 
-          uv pip install ba-ad
-          uv run baad --update
+          # BA-AD is a Rust CLI, not a Python package on PyPI.
+          cargo install --git https://github.com/Deathemonic/BA-AD --locked baad-cli
+          baad --update
 
           mkdir -p "$REGION/$PLATFORM/raw"
+          BAAD_REGION="$REGION"
+          if [ "$BAAD_REGION" = "jp" ]; then
+            BAAD_REGION="japan"
+          fi
 
           case "$RESOURCE_GROUPS" in
             all)
-              uv run baad download "$REGION" --all --output "$REGION/$PLATFORM/raw"
+              baad download "$BAAD_REGION" --all --platform "$PLATFORM" --output "$REGION/$PLATFORM/raw"
               ;;
             table,media)
-              uv run baad download "$REGION" --tables --media --output "$REGION/$PLATFORM/raw"
+              baad download "$BAAD_REGION" --tables --media --platform "$PLATFORM" --output "$REGION/$PLATFORM/raw"
               ;;
             table)
-              uv run baad download "$REGION" --tables --output "$REGION/$PLATFORM/raw"
+              baad download "$BAAD_REGION" --tables --platform "$PLATFORM" --output "$REGION/$PLATFORM/raw"
               ;;
             media)
-              uv run baad download "$REGION" --media --output "$REGION/$PLATFORM/raw"
+              baad download "$BAAD_REGION" --media --platform "$PLATFORM" --output "$REGION/$PLATFORM/raw"
               ;;
             bundle)
-              uv run baad download "$REGION" --assets --output "$REGION/$PLATFORM/raw"
+              baad download "$BAAD_REGION" --assets --platform "$PLATFORM" --output "$REGION/$PLATFORM/raw"
               ;;
           esac
 
