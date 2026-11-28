@@ -75,12 +75,12 @@ jobs:
           source = path.read_text(encoding="utf-8")
           old = """        if not isinstance(bundle_version, str):
             raise AssetRipperExportError(
-                \"AssetRipper runtime metadata bundle version is invalid.\"
+                "AssetRipper runtime metadata bundle version is invalid."
             )
 """
           new = """        if bundle_version is None:
             raise AssetRipperExportError(
-                \"AssetRipper runtime metadata bundle version is missing.\"
+                "AssetRipper runtime metadata bundle version is missing."
             )
         if not isinstance(bundle_version, str):
             bundle_version = str(bundle_version)
