@@ -77,14 +77,14 @@ jobs:
             raise AssetRipperExportError(
                 "AssetRipper runtime metadata bundle version is invalid."
             )
-"""
+          """
           new = """        if bundle_version is None:
             raise AssetRipperExportError(
                 "AssetRipper runtime metadata bundle version is missing."
             )
         if not isinstance(bundle_version, str):
             bundle_version = str(bundle_version)
-"""
+          """
           if old not in source:
               raise SystemExit("Expected bundle_version validation block was not found")
           path.write_text(source.replace(old, new, 1), encoding="utf-8")
