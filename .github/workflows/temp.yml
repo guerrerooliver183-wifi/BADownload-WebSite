@@ -73,22 +73,24 @@ jobs:
 
           path = Path("src/ba_downloader/infrastructure/extraction/assetripper/exporter.py")
           source = path.read_text(encoding="utf-8")
-          old = """        if not isinstance(bundle_version, str):
-            raise AssetRipperExportError(
-                "AssetRipper runtime metadata bundle version is invalid."
-            )
-          """
-          new = """        if bundle_version is None:
-            raise AssetRipperExportError(
-                "AssetRipper runtime metadata bundle version is missing."
-            )
-        if not isinstance(bundle_version, str):
-            bundle_version = str(bundle_version)
-          """
+          old = "\n".join([
+              "        if not isinstance(bundle_version, str):",
+              "            raise AssetRipperExportError(",
+              '                "AssetRipper runtime metadata bundle version is invalid."',
+              "            )",
+          ])
+          new = "\n".join([
+              "        if bundle_version is None:",
+              "            raise AssetRipperExportError(",
+              '                "AssetRipper runtime metadata bundle version is missing."',
+              "            )",
+              "        if not isinstance(bundle_version, str):",
+              "            bundle_version = str(bundle_version)",
+          ])
           if old not in source:
               raise SystemExit("Expected bundle_version validation block was not found")
           path.write_text(source.replace(old, new, 1), encoding="utf-8")
-          print(f"Patched {path}: non-string bundle_version values are normalized to text")
+          print("Patched exporter.py: non-string bundle_version values are normalized to text")
           PYTHON
 
       - name: Check available disk space
