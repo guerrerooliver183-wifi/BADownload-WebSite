@@ -81,20 +81,29 @@ jobs:
             exit 1
           fi
 
-          if [ "$PLATFORM" != "android" ]; then
-            echo "::error::ba-ad only supports Android."
-            exit 1
-          fi
+          case "$PLATFORM" in
+            android|ios|windows)
+              ;;
+            *)
+              echo "::error::Unsupported platform: $PLATFORM. Use android, ios, or windows."
+              exit 1
+              ;;
+          esac
 
           # BA-AD is a Rust CLI, not a Python package on PyPI.
           cargo install --git https://github.com/Deathemonic/BA-AD --locked baad-cli
           baad --update
 
           mkdir -p "$REGION/$PLATFORM/raw"
-          BAAD_REGION="$REGION"
-          if [ "$BAAD_REGION" = "jp" ]; then
-            BAAD_REGION="japan"
-          fi
+          case "$REGION" in
+            jp) BAAD_REGION="japan" ;;
+            gl) BAAD_REGION="global" ;;
+            cn) BAAD_REGION="china" ;;
+            *)
+              echo "::error::Unsupported region: $REGION. Use jp, gl, or cn."
+              exit 1
+              ;;
+          esac
 
           case "$RESOURCE_GROUPS" in
             all)
