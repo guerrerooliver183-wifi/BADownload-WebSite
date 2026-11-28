@@ -98,7 +98,7 @@ jobs:
 
           case "$RESOURCE_GROUPS" in
             all)
-              baad download "$BAAD_REGION" --all --platform "$PLATFORM" --output "$REGION/$PLATFORM/raw"
+              baad download "$BAAD_REGION" --assets --tables --media --platform "$PLATFORM" --output "$REGION/$PLATFORM/raw"
               ;;
             table,media)
               baad download "$BAAD_REGION" --tables --media --platform "$PLATFORM" --output "$REGION/$PLATFORM/raw"
