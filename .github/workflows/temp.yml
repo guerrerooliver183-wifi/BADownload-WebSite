@@ -81,10 +81,8 @@ jobs:
           ])
           new = "\n".join([
               "        if bundle_version is None:",
-              "            raise AssetRipperExportError(",
-              '                "AssetRipper runtime metadata bundle version is missing."',
-              "            )",
-              "        if not isinstance(bundle_version, str):",
+              "            bundle_version = context.require_resource_version()",
+              "        elif not isinstance(bundle_version, str):",
               "            bundle_version = str(bundle_version)",
           ])
           if old not in source:
